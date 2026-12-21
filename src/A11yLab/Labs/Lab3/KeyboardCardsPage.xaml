@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="A11yLab.Labs.Lab3.KeyboardCardsPage"
+             Title="Lab 3 – Keyboard">
+
+    <ContentPage.Resources>
+        <Style x:Key="TappableBorder" TargetType="Border">
+            <Setter Property="Stroke" Value="Gray" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+            <!-- TODO(lab3): there is no Focused VisualState, so keyboard users see nothing on Android -->
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- BUG: gesture on the whole row, so iOS FKA ring covers the cell, not just the button -->
+            <Grid ColumnDefinitions="*,Auto" Padding="12">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHeaderTapped" />
+                </Grid.GestureRecognizers>
+                <Label Text="Recent orders" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="See all" Clicked="OnSeeAll" />
+            </Grid>
+
+            <Border Style="{StaticResource TappableBorder}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCardTapped" CommandParameter="Kettle" />
+                </Border.GestureRecognizers>
+                <Label Text="Kettle" />
+            </Border>
+
+            <Border Style="{StaticResource TappableBorder}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCardTapped" CommandParameter="Toaster" />
+                </Border.GestureRecognizers>
+                <Label Text="Toaster" />
+            </Border>
+
+            <Border Style="{StaticResource TappableBorder}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCardTapped" CommandParameter="Blender" />
+                </Border.GestureRecognizers>
+                <Label Text="Blender" />
+            </Border>
+
+            <Label x:Name="ActivationLabel" Text="Nothing activated yet" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

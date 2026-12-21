@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="A11yLab.Labs.Lab1.BrokenShopPage"
+             Title="Lab 1 – Broken Shop">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Dump tree" Clicked="OnDumpTree" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- BUG 1: decorative flourish excluded with ExcludedWithChildren.
+                 VERIFY the Android cold-start symptom on your target devices/OS before presenting. -->
+            <Label Text="✦ ✦ ✦" HorizontalOptions="Center"
+                   AutomationProperties.ExcludedWithChildren="True" />
+
+            <!-- BUG 2: fake heading (styled text only) -->
+            <Label Text="Featured" FontSize="28" FontAttributes="Bold" />
+
+            <!-- BUG 3: icon-only button, no accessible name, 24 pt target -->
+            <ImageButton WidthRequest="24" HeightRequest="24"
+                         HorizontalOptions="Start" Clicked="OnFavouriteClicked">
+                <ImageButton.Source>
+                    <FontImageSource Glyph="♡" Size="20"
+                                     Color="{AppThemeBinding Light=Black, Dark=White}" />
+                </ImageButton.Source>
+            </ImageButton>
+
+            <!-- BUG 4: tappable card, no role/hint; read as separate stops; rating read as glyph names -->
+            <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCardTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Stainless steel kettle" FontAttributes="Bold" />
+                    <Label Text="1.7 L, auto shut-off" />
+                    <Label Text="★★★★☆" />
+                    <Label Text="$49.00" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- BUG 5: Description replaces the visible text -->
+            <Label Text="Free delivery on orders over $100" SemanticProperties.Description="info" />
+
+            <!-- BUG 6: second fake heading -->
+            <Label Text="Delivery" FontSize="24" FontAttributes="Bold" />
+
+            <!-- BUG 7: placeholder-only field; error never announced -->
+            <Entry x:Name="PostcodeEntry" Placeholder="Postcode" Keyboard="Numeric"
+                   MaxLength="4" Completed="OnPostcodeCompleted" />
+            <Label x:Name="PostcodeError" TextColor="Red" IsVisible="False" />
+
+            <!-- BUG 8: switch with no associated name -->
+            <HorizontalStackLayout Spacing="8">
+                <Label Text="Gift wrap" VerticalOptions="Center" />
+                <Switch />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

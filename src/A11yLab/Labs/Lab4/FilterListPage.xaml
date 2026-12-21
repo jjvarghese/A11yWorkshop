@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:A11yLab.Labs.Lab4"
+             x:Class="A11yLab.Labs.Lab4.FilterListPage"
+             Title="Lab 4 – Lists and focus">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="8">
+        <HorizontalStackLayout Spacing="8">
+            <Button x:Name="ReloadButton" Text="Reload" Clicked="OnReload" />
+            <Button x:Name="FavouritesButton" Text="Only favourites" Clicked="OnToggleFavourites" />
+        </HorizontalStackLayout>
+
+        <Label x:Name="StatusLabel" Grid.Row="1" />
+
+        <CollectionView x:Name="Items" Grid.Row="2" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:ShopItem">
+                    <Border Margin="0,4" Padding="12" Stroke="Gray" StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnItemTapped" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding Price}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
