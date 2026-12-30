@@ -4,10 +4,6 @@
              x:Class="A11yLab.Labs.Lab1.BrokenShopPage"
              Title="Lab 1 – Broken Shop">
 
-    <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Dump tree" Clicked="OnDumpTree" />
-    </ContentPage.ToolbarItems>
-
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="14">
 
