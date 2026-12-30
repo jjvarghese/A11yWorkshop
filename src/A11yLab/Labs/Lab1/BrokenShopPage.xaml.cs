@@ -38,4 +38,14 @@ public partial class BrokenShopPage : ContentPage
         System.Diagnostics.Debug.WriteLine(transcript);
         _ = DisplayAlertAsync("A11y transcript", transcript, "OK");
     }
+
+    void OnToasterTapped(object? sender, TappedEventArgs e)
+    {
+        _ = DisplayAlertAsync("Product", "Opened toaster details", "OK");
+    }
+
+    void OnAddToCartClicked(object? sender, EventArgs e)
+    {
+        _ = DisplayAlertAsync("Cart", "Added toaster to cart", "OK");
+    }
 }

@@ -31,7 +31,7 @@
 
             <!-- FIX 4: Consolidate description on the border, add a hint -->
             <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12"
-                    SemanticProperties.Description="Stainless steel kettle, 1.7 litres, auto shut-off, rated 4 out of 5, $49.00"
+                    SemanticProperties.Description="Stainless steel kettle, 1.7 litres, auto shut-off, rated 4 out of 5, €49.00"
                     SemanticProperties.Hint="Opens product details">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnCardTapped" />
@@ -40,7 +40,7 @@
                     <Label Text="Stainless steel kettle" FontAttributes="Bold" />
                     <Label Text="1.7 L, auto shut-off" />
                     <Label Text="★★★★☆" />
-                    <Label Text="$49.00" />
+                    <Label Text="€49.00" />
                 </VerticalStackLayout>
             </Border>
 
@@ -76,6 +76,21 @@
                     <Label Text="Standard shipping"
                         AutomationProperties.IsInAccessibleTree="False" />
                 </VerticalStackLayout>
+            </Border>
+
+            <!-- BUG 10: interactive element nested inside another interactive element -->
+            <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnToasterTapped" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Two-slice toaster" FontAttributes="Bold" />
+                        <Label Text="€29.00" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Add to cart" VerticalOptions="Center"
+                            Clicked="OnAddToCartClicked" />
+                </Grid>
             </Border>
 
         </VerticalStackLayout>
