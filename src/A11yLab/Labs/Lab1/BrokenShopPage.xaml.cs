@@ -28,13 +28,6 @@ public partial class BrokenShopPage : ContentPage
         // BUG 7 (cont.): nothing announces the error
     }
 
-    void OnDumpTree(object? sender, EventArgs e)
-    {
-        var transcript = TreeDump.Capture(this);
-        System.Diagnostics.Debug.WriteLine(transcript);
-        _ = DisplayAlertAsync("A11y transcript", transcript, "OK");
-    }
-
     void OnToasterTapped(object? sender, TappedEventArgs e)
     {
         _ = DisplayAlertAsync("Product", "Opened toaster details", "OK");
