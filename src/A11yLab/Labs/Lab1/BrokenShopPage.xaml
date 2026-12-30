@@ -11,10 +11,8 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="14">
 
-            <!-- BUG 1: decorative flourish excluded with ExcludedWithChildren.
-                 VERIFY the Android cold-start symptom on your target devices/OS before presenting. -->
-            <Label Text="✦ ✦ ✦" HorizontalOptions="Center"
-                   AutomationProperties.ExcludedWithChildren="True" />
+            <!-- BUG 1: decorative glyphs read aloud -->
+            <Label Text="✦ ✦ ✦" HorizontalOptions="Center" />
 
             <!-- BUG 2: fake heading (styled text only) -->
             <Label Text="Featured" FontSize="28" FontAttributes="Bold" />
@@ -28,7 +26,7 @@
                 </ImageButton.Source>
             </ImageButton>
 
-            <!-- BUG 4: tappable card, no role/hint; read as separate stops; rating read as glyph names -->
+            <!-- BUG 4: tappable card, no role/hint; rating not read out -->
             <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnCardTapped" />
@@ -44,10 +42,10 @@
             <!-- BUG 5: Description replaces the visible text -->
             <Label Text="Free delivery on orders over $100" SemanticProperties.Description="info" />
 
-            <!-- BUG 6: second fake heading -->
+            <!-- BUG 6: No heading information -->
             <Label Text="Delivery" FontSize="24" FontAttributes="Bold" />
 
-            <!-- BUG 7: placeholder-only field; error never announced -->
+            <!-- BUG 7: placeholder-only field; error not announced -->
             <Entry x:Name="PostcodeEntry" Placeholder="Postcode" Keyboard="Numeric"
                    MaxLength="4" Completed="OnPostcodeCompleted" />
             <Label x:Name="PostcodeError" TextColor="Red" IsVisible="False" />
@@ -57,6 +55,15 @@
                 <Label Text="Gift wrap" VerticalOptions="Center" />
                 <Switch />
             </HorizontalStackLayout>
+
+            <!-- BUG 9: non-interactive card, so each label is a separate stop -->
+            <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Delivery estimate" FontAttributes="Bold" />
+                    <Label Text="Tue 5 – Thu 7 Jan" />
+                    <Label Text="Standard shipping" />
+                </VerticalStackLayout>
+            </Border>
 
         </VerticalStackLayout>
     </ScrollView>
