@@ -11,13 +11,13 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="14">
 
-            <!-- BUG 1: decorative glyphs read aloud -->
+            <!-- BUG 1: decorative glyphs not read -->
             <Label Text="✦ ✦ ✦" HorizontalOptions="Center" />
 
-            <!-- BUG 2: fake heading (styled text only) -->
+            <!-- BUG 2: no heading role -->
             <Label Text="Featured" FontSize="28" FontAttributes="Bold" />
 
-            <!-- BUG 3: icon-only button, no accessible name, 24 pt target -->
+            <!-- BUG 3: icon-only button, no accessible name -->
             <ImageButton WidthRequest="24" HeightRequest="24"
                          HorizontalOptions="Start" Clicked="OnFavouriteClicked">
                 <ImageButton.Source>
@@ -35,12 +35,12 @@
                     <Label Text="Stainless steel kettle" FontAttributes="Bold" />
                     <Label Text="1.7 L, auto shut-off" />
                     <Label Text="★★★★☆" />
-                    <Label Text="$49.00" />
+                    <Label Text="€49.00" />
                 </VerticalStackLayout>
             </Border>
 
             <!-- BUG 5: Description replaces the visible text -->
-            <Label Text="Free delivery on orders over $100" SemanticProperties.Description="info" />
+            <Label Text="Free delivery on orders over €100" SemanticProperties.Description="info" />
 
             <!-- BUG 6: No heading information -->
             <Label Text="Delivery" FontSize="24" FontAttributes="Bold" />
@@ -63,6 +63,21 @@
                     <Label Text="Tue 5 – Thu 7 Jan" />
                     <Label Text="Standard shipping" />
                 </VerticalStackLayout>
+            </Border>
+
+            <!-- BUG 10: interactive element nested inside another interactive element -->
+            <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnToasterTapped" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Two-slice toaster" FontAttributes="Bold" />
+                        <Label Text="€29.00" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Add to cart" VerticalOptions="Center"
+                            Clicked="OnAddToCartClicked" />
+                </Grid>
             </Border>
 
         </VerticalStackLayout>
