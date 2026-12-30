@@ -78,18 +78,24 @@
                 </VerticalStackLayout>
             </Border>
 
-            <!-- BUG 10: interactive element nested inside another interactive element -->
-            <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnToasterTapped" />
-                </Border.GestureRecognizers>
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                    <VerticalStackLayout Spacing="4">
+            <!-- FIX 10: Side by side regions -->
+            <Border Stroke="Gray" StrokeThickness="1" Padding="0" StrokeShape="RoundRectangle 12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <!-- Region 1: opens details -->
+                    <VerticalStackLayout Grid.Column="0" Padding="12" Spacing="4"
+                                        SemanticProperties.Description="Two-slice toaster, $29.00"
+                                        SemanticProperties.Hint="Opens product details">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnToasterTapped" />
+                        </VerticalStackLayout.GestureRecognizers>
                         <Label Text="Two-slice toaster" FontAttributes="Bold" />
-                        <Label Text="€29.00" />
+                        <Label Text="$29.00" />
                     </VerticalStackLayout>
-                    <Button Grid.Column="1" Text="Add to cart" VerticalOptions="Center"
-                            Clicked="OnAddToCartClicked" />
+
+                    <!-- Region 2: adds to cart -->
+                    <Button Grid.Column="1" Margin="0,0,12,0" Text="Add to cart"
+                            VerticalOptions="Center" Clicked="OnAddToCartClicked"
+                            SemanticProperties.Description="Add to cart, two-slice toaster" />
                 </Grid>
             </Border>
 
