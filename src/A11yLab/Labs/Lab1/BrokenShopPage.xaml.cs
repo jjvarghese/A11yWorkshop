@@ -25,7 +25,11 @@ public partial class BrokenShopPage : ContentPage
         var valid = Regex.IsMatch(PostcodeEntry.Text ?? string.Empty, @"^\d{4}$");
         PostcodeError.Text = valid ? string.Empty : "Postcode must be 4 digits";
         PostcodeError.IsVisible = !valid;
-        // BUG 7 (cont.): nothing announces the error
+
+        if (!valid)
+        {
+            AccessibilityExtensions.Announce(PostcodeError.Text);
+        }
     }
 
     void OnDumpTree(object? sender, EventArgs e)

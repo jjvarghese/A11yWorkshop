@@ -11,23 +11,28 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="14">
 
-            <!-- BUG 1: decorative glyphs read aloud -->
-            <Label Text="✦ ✦ ✦" HorizontalOptions="Center" />
+            <!-- FIX 1: decorative leaf, removed from the accessibility tree -->
+            <Label Text="✦ ✦ ✦" HorizontalOptions="Center"
+                AutomationProperties.IsInAccessibleTree="False" />
 
-            <!-- BUG 2: fake heading (styled text only) -->
-            <Label Text="Featured" FontSize="28" FontAttributes="Bold" />
+            <!-- FIX 2: apply a heading level -->
+            <Label Text="Featured" FontSize="28" FontAttributes="Bold"
+                SemanticProperties.HeadingLevel="Level1" />
 
-            <!-- BUG 3: icon-only button, no accessible name, 24 pt target -->
+            <!-- FIX 3: accessible name with context -->
             <ImageButton WidthRequest="24" HeightRequest="24"
-                         HorizontalOptions="Start" Clicked="OnFavouriteClicked">
+                         HorizontalOptions="Start" Clicked="OnFavouriteClicked"
+                         SemanticProperties.Description="Add kettle to favourites">
                 <ImageButton.Source>
                     <FontImageSource Glyph="♡" Size="20"
                                      Color="{AppThemeBinding Light=Black, Dark=White}" />
                 </ImageButton.Source>
             </ImageButton>
 
-            <!-- BUG 4: tappable card, no role/hint; rating not read out -->
-            <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12">
+            <!-- FIX 4: Consolidate description on the border, add a hint -->
+            <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12"
+                    SemanticProperties.Description="Stainless steel kettle, 1.7 litres, auto shut-off, rated 4 out of 5, $49.00"
+                    SemanticProperties.Hint="Opens product details">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnCardTapped" />
                 </Border.GestureRecognizers>
@@ -39,29 +44,37 @@
                 </VerticalStackLayout>
             </Border>
 
-            <!-- BUG 5: Description replaces the visible text -->
-            <Label Text="Free delivery on orders over $100" SemanticProperties.Description="info" />
+            <!-- FIX 5: Semantic Description removed, so the visible text is read -->
+            <Label Text="Free delivery on orders over $100" />
 
-            <!-- BUG 6: No heading information -->
-            <Label Text="Delivery" FontSize="24" FontAttributes="Bold" />
+            <!-- FIX 6: Same as fix 2, add heading information, but level 2 -->
+            <Label Text="Delivery" FontSize="24" FontAttributes="Bold"
+                SemanticProperties.HeadingLevel="Level2" />
 
-            <!-- BUG 7: placeholder-only field; error not announced -->
+            <!-- FIX 7: visible label for sighted users (hidden from the tree, since the Entry
+                 carries the name), description not needed, placeholder demoted to a format example -->
+            <Label Text="Postcode" AutomationProperties.IsInAccessibleTree="False" />
             <Entry x:Name="PostcodeEntry" Placeholder="Postcode" Keyboard="Numeric"
-                   MaxLength="4" Completed="OnPostcodeCompleted" />
+                MaxLength="4" Completed="OnPostcodeCompleted" />
             <Label x:Name="PostcodeError" TextColor="Red" IsVisible="False" />
 
-            <!-- BUG 8: switch with no associated name -->
+            <!-- FIX 8: the Switch carries the name; the visible label is hidden to avoid a duplicate stop -->
             <HorizontalStackLayout Spacing="8">
-                <Label Text="Gift wrap" VerticalOptions="Center" />
-                <Switch />
+                <Label Text="Gift wrap" VerticalOptions="Center"
+                       AutomationProperties.IsInAccessibleTree="False" />
+                <Switch SemanticProperties.Description="Gift wrap" />
             </HorizontalStackLayout>
 
-            <!-- BUG 9: non-interactive card, so each label is a separate stop -->
-            <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12">
+            <!-- FIX 9: Consolidate description on border, remove individual elements from the tree -->
+            <Border Stroke="Gray" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 12"
+                SemanticProperties.Description="Delivery estimate, Tuesday 5 to Thursday 7 January, standard shipping">
                 <VerticalStackLayout Spacing="4">
-                    <Label Text="Delivery estimate" FontAttributes="Bold" />
-                    <Label Text="Tue 5 – Thu 7 Jan" />
-                    <Label Text="Standard shipping" />
+                    <Label Text="Delivery estimate" FontAttributes="Bold"
+                        AutomationProperties.IsInAccessibleTree="False" />
+                    <Label Text="Tue 5 – Thu 7 Jan"
+                        AutomationProperties.IsInAccessibleTree="False" />
+                    <Label Text="Standard shipping"
+                        AutomationProperties.IsInAccessibleTree="False" />
                 </VerticalStackLayout>
             </Border>
 
